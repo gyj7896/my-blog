@@ -1,0 +1,10 @@
+{
+  "name": "my-blog",
+  "private": true,
+  "type": "module",
+  "description": "마크다운으로 쓰는 바닐라 HTML/CSS/JS 블로그",
+  "scripts": {
+    "start": "node server.js",
+    "import": "node import-obsidian.js"
+  }
+}

@@ -1,0 +1,11 @@
+# 의존성·로그
+node_modules/
+npm-debug.log*
+
+# 개인 설정 (Claude Code 로컬 설정)
+.claude/settings.local.json
+
+# 운영체제 파일
+.DS_Store
+Thumbs.db
+desktop.ini
