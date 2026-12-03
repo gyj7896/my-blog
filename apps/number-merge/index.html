@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="방향키나 스와이프로 숫자 타일을 밀어 같은 수끼리 합치는 퍼즐">
+  <title>숫자 합치기</title>
+  <script>
+    // 테마를 CSS보다 먼저 정해 첫 화면이 깜빡이지 않게 합니다 (블로그와 같은 'theme' 키).
+    (function () {
+      var root = document.documentElement;
+      var theme;
+      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      root.setAttribute('data-theme', theme);
+      // iframe 안에 들어가 있으면 "블로그로" 링크를 숨깁니다.
+      try {
+        if (window.self !== window.top) root.classList.add('is-embedded');
+      } catch (e) {
+        root.classList.add('is-embedded');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./ui.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="app-header__top">
+        <h1 class="app-header__title">숫자 합치기</h1>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="다크 모드로 전환">
+          <svg class="icon-button__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+      <a class="back-link" href="../../">← 블로그로</a>
+    </header>
+
+    <main class="app-main">
+      <section class="scoreboard" aria-label="점수">
+        <div class="score-box">
+          <span class="score-box__label">점수</span>
+          <span class="score-box__value" id="score">0</span>
+        </div>
+        <div class="score-box">
+          <span class="score-box__label">최고</span>
+          <span class="score-box__value" id="best">0</span>
+        </div>
+      </section>
+
+      <div class="controls">
+        <button class="button" id="undo" type="button" disabled>되돌리기</button>
+        <button class="button button--primary" id="new-game" type="button">새 게임</button>
+      </div>
+
+      <div class="board-wrap">
+        <div class="board" id="board" tabindex="0" role="group" aria-label="게임 보드" aria-describedby="help">
+          <div class="board__cells" id="cells" aria-hidden="true"></div>
+          <div class="board__tiles" id="tiles"></div>
+        </div>
+        <div class="board-hint" id="board-hint" aria-hidden="true" hidden>
+          <span class="board-hint__text">눌러서 시작</span>
+        </div>
+        <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title" hidden>
+          <p class="overlay__title" id="overlay-title"></p>
+          <p class="overlay__detail" id="overlay-detail"></p>
+          <div class="overlay__actions">
+            <button class="button button--primary" id="overlay-continue" type="button">계속하기</button>
+            <button class="button" id="overlay-new" type="button">새 게임</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="help" id="help">방향키·WASD 또는 스와이프로 밀어 같은 숫자를 합치세요.</p>
+
+      <div class="visually-hidden" id="live-polite" aria-live="polite"></div>
+      <div class="visually-hidden" id="live-assertive" aria-live="assertive"></div>
+    </main>
+  </div>
+</body>
+</html>

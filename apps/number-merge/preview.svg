@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="숫자 합치기 게임 화면 미리보기">
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif; }
+    .c { fill: #f4f6f8; }
+    .n { font-size: 15px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+    .s { font-size: 12px; font-weight: 700; }
+    .l { font-size: 9px; fill: #59636e; text-anchor: middle; }
+    .v { font-size: 17px; font-weight: 700; fill: #1f2328; text-anchor: middle; }
+  </style>
+  <rect width="320" height="200" fill="#ffffff"/>
+  <text x="16" y="38" font-size="17" font-weight="700" fill="#1f2328">숫자 합치기</text>
+  <rect x="16" y="58" width="104" height="46" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text class="l" x="68" y="73">점수</text>
+  <text class="v" x="68" y="96">128</text>
+  <rect x="16" y="112" width="104" height="46" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text class="l" x="68" y="127">최고</text>
+  <text class="v" x="68" y="150">2,340</text>
+  <text x="16" y="182" font-size="10" fill="#59636e">밀어서 같은 수를 합치기</text>
+  <rect x="136" y="16" width="168" height="168" rx="10" fill="#e7ebee"/>
+  <g>
+    <rect class="c" x="144" y="24" width="32" height="32" rx="6"/><rect class="c" x="184" y="24" width="32" height="32" rx="6"/><rect class="c" x="224" y="24" width="32" height="32" rx="6"/><rect class="c" x="264" y="24" width="32" height="32" rx="6"/>
+    <rect class="c" x="144" y="64" width="32" height="32" rx="6"/><rect class="c" x="184" y="64" width="32" height="32" rx="6"/><rect class="c" x="224" y="64" width="32" height="32" rx="6"/><rect class="c" x="264" y="64" width="32" height="32" rx="6"/>
+    <rect class="c" x="144" y="104" width="32" height="32" rx="6"/><rect class="c" x="184" y="104" width="32" height="32" rx="6"/><rect class="c" x="224" y="104" width="32" height="32" rx="6"/><rect class="c" x="264" y="104" width="32" height="32" rx="6"/>
+    <rect class="c" x="144" y="144" width="32" height="32" rx="6"/><rect class="c" x="184" y="144" width="32" height="32" rx="6"/><rect class="c" x="224" y="144" width="32" height="32" rx="6"/><rect class="c" x="264" y="144" width="32" height="32" rx="6"/>
+  </g>
+  <g>
+    <rect x="144" y="24" width="32" height="32" rx="6" fill="#e3eeee"/><text class="n" x="160" y="40" fill="#1f2328">2</text>
+    <rect x="224" y="24" width="32" height="32" rx="6" fill="#cfe3e2"/><text class="n" x="240" y="40" fill="#1f2328">4</text>
+    <rect x="184" y="64" width="32" height="32" rx="6" fill="#a9d0cd"/><text class="n" x="200" y="80" fill="#14302f">8</text>
+    <rect x="264" y="64" width="32" height="32" rx="6" fill="#2f7c7f"/><text class="n" x="280" y="80" fill="#ffffff">64</text>
+    <rect x="224" y="104" width="32" height="32" rx="6" fill="#7fb8b4"/><text class="n" x="240" y="120" fill="#10292a">16</text>
+    <rect x="264" y="104" width="32" height="32" rx="6" fill="#e3eeee"/><text class="n" x="280" y="120" fill="#1f2328">2</text>
+    <rect x="144" y="144" width="32" height="32" rx="6" fill="#3b6a8f"/><text class="n s" x="160" y="160" fill="#ffffff">128</text>
+    <rect x="264" y="144" width="32" height="32" rx="6" fill="#5fa7a3"/><text class="n" x="280" y="160" fill="#0d1f1f">32</text>
+  </g>
+</svg>

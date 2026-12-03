@@ -4,6 +4,15 @@ import { parseMarkdown, parseFrontMatter } from './markdown.js';
 const CONFIG = {
   siteTitle: 'My Blog',
   charsPerMinute: 500, // 한국어 기준 분당 읽는 글자 수 (읽는 시간 계산용)
+  // 목록 위 "만든 것" 섹션에 보일 미니 웹앱 (apps/<이름>/). href는 끝에 / 를 붙인다.
+  apps: [
+    {
+      title: '숫자 합치기',
+      description: '방향키나 스와이프로 숫자 타일을 밀어 같은 수끼리 합치는 퍼즐. 최고 점수에 도전해 보세요.',
+      href: 'apps/number-merge/',
+      image: 'apps/number-merge/preview.svg',
+    },
+  ],
 };
 
 const app = document.getElementById('app');
@@ -132,6 +141,36 @@ function postCard(post) {
   );
 }
 
+function appCard(app) {
+  return el(
+    'li',
+    {},
+    el(
+      'a',
+      { class: 'app-card', href: app.href },
+      app.image
+        ? el('img', { class: 'app-card__image', src: app.image, alt: '', width: 320, height: 200, loading: 'lazy' })
+        : null,
+      el(
+        'span',
+        { class: 'app-card__body' },
+        el('span', { class: 'app-card__title' }, app.title),
+        el('span', { class: 'app-card__desc' }, app.description)
+      )
+    )
+  );
+}
+
+function appSection() {
+  if (!CONFIG.apps.length) return null;
+  return el(
+    'section',
+    { class: 'apps', 'aria-labelledby': 'apps-title' },
+    el('h2', { class: 'apps__title', id: 'apps-title' }, '만든 것'),
+    el('ul', { class: 'app-list' }, CONFIG.apps.map(appCard))
+  );
+}
+
 function showLoading() {
   setView(el('p', { class: 'status' }, '불러오는 중…'));
 }
@@ -177,9 +216,12 @@ function renderList(posts, tag) {
     'aria-label': '글 검색',
     autocomplete: 'off',
   });
+  // 미니 앱 섹션은 전체 목록에서 검색어가 없을 때만 보입니다.
+  const apps = tag ? null : appSection();
 
   const update = () => {
     const query = search.value.trim().toLowerCase();
+    if (apps) apps.hidden = Boolean(query);
     const matched = query
       ? scoped.filter((p) => [p.title, p.description, ...p.tags].join(' ').toLowerCase().includes(query))
       : scoped;
@@ -203,7 +245,7 @@ function renderList(posts, tag) {
       )
     : el('h1', { class: 'sr-only' }, '글 목록');
 
-  setView(header, search, list, empty);
+  setView(header, apps, search, list, empty);
   update();
 }
 
